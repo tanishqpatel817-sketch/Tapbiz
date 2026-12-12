@@ -1,0 +1,20 @@
+import React from 'react';
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { supabase } from '../lib/supabase'
+import { ArrowLeft, Save, Eye } from 'lucide-react'
+
+const fields = [['instagram','Instagram URL'],['facebook','Facebook URL'],['linkedin','LinkedIn URL'],['youtube','YouTube URL'],['whatsapp','WhatsApp link (https://wa.me/...)'],['reviews','Google review URL'],['maps','Google Maps URL'],['website','Website URL']]
+export default function ProfileEditor(){
+ const [form,setForm]=useState(null); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const navigate=useNavigate()
+ useEffect(()=>{(async()=>{const {data:{user}}=await supabase.auth.getUser();const {data,error}=await supabase.from('business_profiles').select('*').eq('user_id',user.id).maybeSingle();if(error)setMessage(error.message);if(data)setForm({...data,social_links:data.social_links||{}})})()},[])
+ function update(k,v){setForm(f=>({...f,[k]:v}))}
+ function updateSocial(k,v){setForm(f=>({...f,social_links:{...f.social_links,[k]:v}}))}
+ async function save(e){e.preventDefault();setBusy(true);setMessage('');const {id,user_id,created_at,updated_at,...values}=form;const {error}=await supabase.from('business_profiles').update({...values,updated_at:new Date().toISOString()}).eq('id',id);setBusy(false);if(error)setMessage(error.message);else{setMessage('Your profile has been saved.');setTimeout(()=>navigate('/dashboard'),700)}}
+ if(!form)return <div className="center-screen">{message||'Loading profile…'}</div>
+ return <main className="editor-page"><Link to="/dashboard" className="back-link"><ArrowLeft size={16}/> Dashboard</Link><div className="editor-heading"><div><div className="section-kicker">PROFILE SETTINGS</div><h1>Edit your card</h1><p>Keep your information current. Changes publish to your live profile.</p></div><a className="button button-ghost" href={`/p/${form.slug}`} target="_blank"><Eye size={17}/> Preview</a></div>
+ <form className="editor-form" onSubmit={save}><section className="form-section"><h2>Personal details</h2><div className="form-grid"><label>Full name<input required value={form.name||''} onChange={e=>update('name',e.target.value)}/></label><label>Business name<input value={form.business_name||''} onChange={e=>update('business_name',e.target.value)}/></label><label>Job title<input value={form.job_title||''} onChange={e=>update('job_title',e.target.value)}/></label><label>Profile URL slug<input value={form.slug||''} disabled/><small>Contact support to change your URL slug.</small></label><label>Phone number<input value={form.phone||''} onChange={e=>update('phone',e.target.value)}/></label><label>Email<input type="email" value={form.email||''} onChange={e=>update('email',e.target.value)}/></label><label className="span-two">Business address<input value={form.address||''} onChange={e=>update('address',e.target.value)}/></label><label className="span-two">Short introduction<textarea rows="3" maxLength="280" value={form.bio||''} onChange={e=>update('bio',e.target.value)}/></label><label className="span-two">Logo image URL<input type="url" placeholder="https://..." value={form.logo_url||''} onChange={e=>update('logo_url',e.target.value)}/><small>For this starter version, use an image URL. Storage uploads can be added next.</small></label></div></section>
+ <section className="form-section"><h2>Social and business links</h2><div className="form-grid">{fields.map(([key,label])=><label key={key}>{label}<input type="url" placeholder="https://" value={form.social_links[key]||''} onChange={e=>updateSocial(key,e.target.value)}/></label>)}</div></section>
+ <section className="form-section"><label className="check-label"><input type="checkbox" checked={form.is_published??true} onChange={e=>update('is_published',e.target.checked)}/> Publish this profile publicly</label></section>
+ {message&&<div className="notice">{message}</div>}<button className="button" disabled={busy}><Save size={17}/>{busy?'Saving…':'Save changes'}</button></form></main>
+}
