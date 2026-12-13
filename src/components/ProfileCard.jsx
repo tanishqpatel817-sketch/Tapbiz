@@ -13,7 +13,7 @@ const socialMeta = {
   facebook: { label: 'Facebook', Icon: Facebook, color: '#1877F2' },
   linkedin: { label: 'LinkedIn', Icon: Linkedin, color: '#0A66C2' },
   youtube: { label: 'YouTube', Icon: Youtube, color: '#FF0033' },
-  whatsapp: { label: 'WhatsApp', Icon: MessageCircle, color: '#25D366' },
+  whatsapp: { label: 'WhatsApp', Icon: FaWhatsapp, color: '#25D366' },
   pinterest: { label: 'Pinterest', Icon: Link2, color: '#BD081C' },
   x: { label: 'X', Icon: ExternalLink, color: '#111827' },
   website: { label: 'Website', Icon: Globe, color: '#2563EB' },
