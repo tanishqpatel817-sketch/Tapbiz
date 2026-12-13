@@ -1,3 +1,4 @@
+import { FaWhatsapp } from 'react-icons/fa'
 import React from 'react'
 import {
   Instagram, Facebook, Linkedin, Youtube, MessageCircle, MapPin, Globe,
