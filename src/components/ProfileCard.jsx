@@ -1,7 +1,7 @@
 import { FaWhatsapp } from 'react-icons/fa'
 import React from 'react'
 import {
-  Instagram, Facebook, Linkedin, Youtube, MessageCircle, MapPin, Globe,
+  Instagram, Facebook, Linkedin, Youtube, FaWhatsapp, MapPin, Globe,
   Star, Phone, Mail, Download, ExternalLink, CalendarDays,
   Images, Info, Utensils, BedDouble, BriefcaseBusiness, ShoppingBag,
   Tag, Link2
@@ -99,7 +99,7 @@ export default function ProfileCard({ profile, preview = false }) {
 
         <div className="primary-actions">
           {profile.phone && <a className="action-primary" href={`tel:${profile.phone}`}><Phone size={17} /> Call</a>}
-          {whatsappUrl && <a className="action-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a>}
+          {whatsappUrl && <a className="action-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer"><FaWhatsapp size={17} /> WhatsApp</a>}
           <button className="action-secondary" type="button" onClick={() => contactFile(profile)}><Download size={17} /> Save contact</button>
         </div>
 
